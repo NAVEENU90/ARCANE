@@ -1,0 +1,248 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html, body {
+  max-width: 100%;
+}
+
+.parallax {
+  position: relative;
+  z-index: 0;
+  min-height: 75vh;
+  display: grid;
+  grid-template-areas: "stack";
+}
+
+.parallax > * {
+  grid-area: stack;
+  animation: parallax linear;
+  animation-timeline: scroll();
+  will-change: transform;
+}
+
+.primary-header, .hero {
+  --parallax-speed: 10;
+  z-index: 10;
+}
+
+.parallax__bg {
+  --parallax-speed: 10;
+  z-index: 1;
+  min-height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
+.parallax__dust {
+  --parallax-speed: -20;
+  z-index: 2;
+}
+
+.parallax__silco {
+  width: 500px;
+  transform: translateX(520px);
+  margin-top: 300px;
+  --parallax-speed: 40;
+  z-index: 3;
+}
+
+.parallax__ekko {
+  width: 950px;
+  transform: translateY(20px);
+  margin-top: 30px;
+  --parallax-speed: -25;
+  z-index: 4;
+}
+
+.parallax__jinx {
+  width: 750px;
+  transform: translateX(800px);
+  margin-left: -30px;
+  margin-top: 80px;
+  --parallax-speed: 20;
+  z-index: 5;
+}
+
+.parallax__rays {
+  --parallax-speed: -25;
+  z-index: 3;
+}
+
+.parallax__foreground-front,
+.parallax__foreground-back {
+  z-index: 999;
+  align-self: end;
+}
+
+.parallax__foreground-back {
+  transform: scaleY(1.2);
+  transform-origin: bottom;
+  mix-blend-mode: hard-light;
+}
+
+.main-content {
+  color: #ffffff;
+  position: relative;
+  background: #030303;
+  padding: 3rem 0;
+}
+
+@keyframes parallax {
+  to {
+    transform: translateY(calc(var(--parallax-speed) * 30px));
+  }
+}
+
+body {
+  font-family: "Special Gothic Expanded One", sans-serif;
+  font-size: 1.125rem;
+  background: black;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.primary-header {
+  padding-block: 1rem;
+}
+
+.primary-header__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.primary-nav ul {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+
+.primary-nav a {
+  text-shadow: #000 0 0 0.5rem, #000 0 0 1rem, #000 0 0 2rem;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.logo {
+  max-width: 120px;
+}
+
+.hero_title {
+  color: #fff;
+  text-shadow: #000 0 0 0.5rem, #000 0 0 1rem, #000 0 0 2rem;
+  margin-left: -100px;
+  margin-top: 200px;
+  font-size: 5rem;
+  max-width: 10ch;
+  line-height: 1;
+  font-style: italic;
+  font-weight: 900;
+}
+
+.hero_title > span {
+  font-style: normal;
+  font-size: 0.5em;
+  display: block;
+}
+
+#about {
+  font-size: 5rem;
+  margin-bottom: 40px;
+}
+
+#about-text {
+  font-size: 1.5rem;
+  line-height: 1.5;
+  margin-bottom: 60px;
+}
+
+.about-content {
+  display: flex;
+}
+
+#abt-image {
+  width: 470px;
+  margin-top: -140px;
+  margin-left: 50px;
+}
+
+.shop-section {
+  background: #111111;
+  color: white;
+  padding: 4rem 0;
+  text-align: center;
+}
+.shop-section h2 {
+  font-size: 3rem;
+  margin-bottom: 2rem;
+}
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+}
+.shop-item {
+  background: #1f1f1f;
+  padding: 1rem;
+  border-radius: 20px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.6);
+}
+.shop-item img {
+  margin: 0 auto; 
+  max-height: 300px;
+  margin-bottom: 1rem;
+}
+.shop-item h3 {
+    color: #ffffff;
+  margin: 0.5rem 0;
+}
+.shop-item p {
+    color: #fff719;
+}
+.shop-item button {
+    margin-top: 10px;
+    font-weight: 600;
+    font-family:'Times New Roman', Times, serif;
+    font-size: 20px;
+  background: #5518ff;
+  border: none;
+  padding: 0.5rem 1rem;
+  color: white;
+  cursor: pointer;
+  border-radius: 5px;
+}
+.shop-item button:hover {
+  background: #d118ff;
+}
+
+.site-footer {
+  background: #000;
+  color: white;
+  padding: 1.5rem 0;
+  text-align: center;
+}
+.site-footer nav a {
+  color: #cccccc;
+  text-decoration: none;
+  margin: 0 0.5rem;
+}
+.site-footer nav a:hover {
+  color: rgb(235, 103, 255);
+}
